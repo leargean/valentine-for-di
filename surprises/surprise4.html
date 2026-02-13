@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сюрприз 4 - Для моей валентинки</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        .notes-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .notes-header {
+            margin-bottom: 50px;
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        .notes-title {
+            color: white;
+            font-size: 24px;
+            text-shadow: 
+                3px 3px 0px var(--dark-purple),
+                6px 6px 0px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+        }
+        
+        .notes-subtitle {
+            color: white;
+            font-size: 10px;
+            text-shadow: 
+                2px 2px 0px var(--dark-purple),
+                4px 4px 0px rgba(0, 0, 0, 0.3);
+            line-height: 1.8;
+        }
+        
+        .surprises-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in 0.3s both;
+        }
+        
+        .surprise-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: bounceIn 0.6s ease-out both;
+        }
+        
+        .surprise-item:nth-child(1) { animation-delay: 0.5s; }
+        .surprise-item:nth-child(2) { animation-delay: 0.7s; }
+        .surprise-item:nth-child(3) { animation-delay: 0.9s; }
+        
+        .surprise-item:hover {
+            transform: translateY(-10px) scale(1.1);
+        }
+        
+        .surprise-icon {
+            width: 150px;
+            height: 150px;
+            position: relative;
+            filter: drop-shadow(4px 4px 0px var(--dark-purple));
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .surprise-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            image-rendering: auto;
+        }
+        
+        .surprise-item:hover .surprise-icon {
+            filter: drop-shadow(6px 6px 0px var(--dark-purple)) brightness(1.2);
+        }
+        
+        .click-button {
+            background: #cc0000;
+            border: 3px solid #8b0000;
+            border-radius: 5px;
+            padding: 8px 20px;
+            color: white;
+            font-size: 9px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 
+                0 4px 0 #8b0000,
+                0 6px 10px rgba(0, 0, 0, 0.3);
+            font-family: var(--pixel-font);
+        }
+        
+        .click-button:hover {
+            transform: translateY(2px);
+            box-shadow: 
+                0 2px 0 #8b0000,
+                0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .click-button:active {
+            transform: translateY(4px);
+            box-shadow: 
+                0 0 0 #8b0000,
+                0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .instruction-text {
+            color: white;
+            font-size: 9px;
+            text-shadow: 
+                2px 2px 0px var(--dark-purple),
+                4px 4px 0px rgba(0, 0, 0, 0.3);
+            margin-top: 30px;
+            animation: fadeIn 1.5s ease-in 1.2s both;
+        }
+        
+        /* Список комплиментов */
+        .compliments-section {
+            width: 100%;
+            max-width: 900px;
+            margin: 40px 0;
+            animation: fadeIn 1s ease-in 0.5s both;
+        }
+        
+        .compliments-title {
+            color: white;
+            font-size: 20px;
+            text-shadow: 
+                3px 3px 0px var(--dark-purple),
+                6px 6px 0px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+        }
+        
+        .compliments-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            position: relative;
+        }
+        
+        .compliment-item {
+            color: white;
+            font-size: 11px;
+            text-shadow: 
+                2px 2px 0px var(--dark-purple),
+                4px 4px 0px rgba(0, 0, 0, 0.3);
+            line-height: 1.8;
+            padding: 15px;
+            position: relative;
+            opacity: 0;
+            animation: blinkFade 4s infinite;
+        }
+        
+        .compliment-item:nth-child(1) {
+            grid-column: 1;
+            grid-row: 1;
+            animation-delay: 0s;
+        }
+        
+        .compliment-item:nth-child(2) {
+            grid-column: 2;
+            grid-row: 1;
+            animation-delay: 0.8s;
+        }
+        
+        .compliment-item:nth-child(3) {
+            grid-column: 1;
+            grid-row: 2;
+            animation-delay: 1.6s;
+        }
+        
+        .compliment-item:nth-child(4) {
+            grid-column: 2;
+            grid-row: 2;
+            animation-delay: 2.4s;
+        }
+        
+        .compliment-item:nth-child(5) {
+            grid-column: 1;
+            grid-row: 3;
+            animation-delay: 3.2s;
+        }
+        
+        @keyframes blinkFade {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            15% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            85% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+        }
+        
+        .back-button {
+            background: var(--primary-pink);
+            border: 3px solid var(--dark-purple);
+            border-radius: 5px;
+            padding: 12px 25px;
+            cursor: pointer;
+            font-family: var(--pixel-font);
+            font-size: 10px;
+            color: white;
+            text-shadow: 1px 1px 0px var(--dark-purple);
+            margin-top: 30px;
+            transition: all 0.2s;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) translateY(50px);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .note-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .note-modal.active {
+            display: flex;
+        }
+        
+        .note-content {
+            background: white;
+            border: 4px solid var(--primary-pink);
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 
+                0 10px 0 var(--dark-purple),
+                0 15px 40px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        .note-content h3 {
+            color: var(--dark-purple);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .note-content p {
+            color: var(--dark-purple);
+            font-size: 11px;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+        
+        .close-note {
+            background: var(--primary-pink);
+            border: 3px solid var(--dark-purple);
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: var(--pixel-font);
+            font-size: 10px;
+            color: white;
+            text-shadow: 1px 1px 0px var(--dark-purple);
+            margin-top: 20px;
+            transition: all 0.2s;
+        }
+        
+        .close-note:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .special-button {
+            background: var(--primary-pink);
+            border: 3px solid var(--dark-purple);
+            border-radius: 5px;
+            padding: 12px 30px;
+            cursor: pointer;
+            font-family: var(--pixel-font);
+            font-size: 11px;
+            color: white;
+            text-shadow: 1px 1px 0px var(--dark-purple);
+            margin-top: 20px;
+            transition: all 0.2s;
+            box-shadow: 
+                0 4px 0 var(--dark-purple),
+                0 6px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .special-button:hover {
+            transform: translateY(2px);
+            box-shadow: 
+                0 2px 0 var(--dark-purple),
+                0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .special-button:active {
+            transform: translateY(4px);
+            box-shadow: 
+                0 0 0 var(--dark-purple),
+                0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .valentine-button {
+            background: #cc0000;
+            border: 3px solid #8b0000;
+            border-radius: 5px;
+            padding: 15px 40px;
+            cursor: pointer;
+            font-family: var(--pixel-font);
+            font-size: 12px;
+            color: white;
+            text-shadow: 1px 1px 0px var(--dark-purple);
+            margin-top: 30px;
+            transition: all 0.2s;
+            box-shadow: 
+                0 6px 0 #8b0000,
+                0 8px 15px rgba(0, 0, 0, 0.4);
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .valentine-button:hover {
+            transform: translateY(3px);
+            box-shadow: 
+                0 3px 0 #8b0000,
+                0 5px 12px rgba(0, 0, 0, 0.4);
+        }
+        
+        .valentine-button:active {
+            transform: translateY(5px);
+            box-shadow: 
+                0 1px 0 #8b0000,
+                0 3px 8px rgba(0, 0, 0, 0.4);
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .step-content {
+            display: none;
+        }
+        
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .valentine-question {
+            font-size: 16px;
+            color: var(--dark-purple);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        @media (max-width: 768px) {
+            .notes-title {
+                font-size: 18px;
+            }
+            
+            .surprises-container {
+                gap: 30px;
+            }
+            
+            .surprise-icon {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .compliments-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .compliment-item {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body class="desktop-page">
+    <div class="pixel-background">
+        <div class="sky">
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+        </div>
+        <div class="mountains">
+            <div class="mountain mountain1"></div>
+            <div class="mountain mountain2"></div>
+        </div>
+        <div class="forest"></div>
+        <div class="ground">
+            <div class="sparkle sparkle1"></div>
+            <div class="sparkle sparkle2"></div>
+            <div class="sparkle sparkle3"></div>
+            <div class="sparkle sparkle4"></div>
+            <div class="sparkle sparkle5"></div>
+            <div class="water"></div>
+        </div>
+    </div>
+    
+    <div class="notes-content">
+        <div class="notes-header">
+            <h1 class="notes-title">МАЛЕНЬКИЕ ЗАПИСКИ О ЛЮБВИ</h1>
+            <p class="notes-subtitle">Крошечные сюрпризы, маленькие напоминания, всё обернуто в любовь.</p>
+        </div>
+        
+        <div class="surprises-container">
+            <div class="surprise-item" onclick="openNote(1)">
+                <div class="surprise-icon">
+                    <img src="../gif/In Love Hearts GIF by The Valentines.gif" alt="In Love GIF">
+                </div>
+                <button class="click-button">нажми здесь</button>
+            </div>
+            
+            <div class="surprise-item" onclick="openNote(2)">
+                <div class="surprise-icon">
+                    <img src="../gif/I Love You Heart GIF by Ordinary Frends.gif" alt="I Love You GIF">
+                </div>
+                <button class="click-button">нажми здесь</button>
+            </div>
+            
+            <div class="surprise-item" onclick="openNote(3)">
+                <div class="surprise-icon">
+                    <img src="../gif/Valentines Day Valentine GIF by Pusheen.gif" alt="Valentine GIF">
+                </div>
+                <button class="click-button">нажми здесь</button>
+            </div>
+        </div>
+        
+        <!-- Список комплиментов -->
+        <div class="compliments-section">
+            <h2 class="compliments-title">ВЕЩИ, КОТОРЫЕ НАПОМИНАЮТ МНЕ О ТЕБЕ</h2>
+            <div class="compliments-list">
+                <div class="compliment-item">Твой смех, когда ты удивлена.</div>
+                <div class="compliment-item">То, как твоя рука идеально ложится в мою.</div>
+                <div class="compliment-item">Как твои глаза загораются, когда ты говоришь о том, что любишь.</div>
+                <div class="compliment-item">Маленькие вещи, которые ты делаешь, превращающие обычные моменты в волшебные.</div>
+                <div class="compliment-item">Каждое воспоминание с тобой ощущается как любимая песня.</div>
+            </div>
+        </div>
+        
+        <p class="instruction-text">открой их слева направо &lt;3</p>
+        
+        <button class="back-button" onclick="window.location.href='../desktop.html'">← Назад</button>
+    </div>
+    
+    <!-- Модальные окна для записок -->
+    <div class="note-modal" id="noteModal">
+        <div class="note-content">
+            <div id="normalNote">
+                <h3 id="noteTitle">Записка</h3>
+                <div id="noteText">
+                    <p>Здесь ваше сообщение...</p>
+                </div>
+                <button class="close-note" onclick="closeNote()">Закрыть</button>
+            </div>
+            
+            <!-- Специальная последовательность для первого элемента -->
+            <div id="specialSequence" style="display: none;">
+                <!-- Шаг 1: Благодарность -->
+                <div class="step-content active" id="step1">
+                    <h3>Спасибо тебе ❤️</h3>
+                    <div style="color: var(--dark-purple); font-size: 11px; line-height: 2; margin: 20px 0;">
+                        <p>За всё самое прекрасное,</p>
+                        <p>что случалось с нами.</p>
+                        <p>Это всё твоя магия ✨</p>
+                    </div>
+                    <button class="special-button" onclick="nextStep(2)">Далее</button>
+                </div>
+                
+                <!-- Шаг 2: Забыл что-то -->
+                <div class="step-content" id="step2">
+                    <h3>Хммм... 🤔</h3>
+                    <div style="color: var(--dark-purple); font-size: 11px; line-height: 2; margin: 20px 0;">
+                        <p>Я кое-что забыл...</p>
+                    </div>
+                    <button class="special-button" onclick="nextStep(3)">Что же?</button>
+                </div>
+                
+                <!-- Шаг 3: Предложение -->
+                <div class="step-content" id="step3">
+                    <div class="valentine-question">
+                        <p>Будешь ли ты</p>
+                        <p>моей валентинкой?</p>
+                        <p> навсегда хихихихи </p>
+
+                    </div>
+                    <button class="valentine-button" onclick="acceptValentine()">Да</button>
+                </div>
+                
+                <!-- Шаг 4: Ответ принят -->
+                <div class="step-content" id="step4">
+                    <h3 style="color: var(--primary-pink); font-size: 18px; margin-bottom: 20px;">❤️ ❤️ ❤️</h3>
+                    <div style="color: var(--dark-purple); font-size: 12px; line-height: 2; margin: 20px 0;">
+                        <p>Урааааааааааааа</p>
+                        <p>Тыж милашка какая</p>
+                        <p>love you forever💕</p>
+                    </div>
+                    <button class="special-button" onclick="closeNote()">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const notes = {
+            1: {
+                title: "Записка от сердца ❤️",
+                text: `<p>Моя дорогая,</p>
+                <p>Эти слова идут прямо от моего сердца к твоему.</p>
+                <p>Я люблю тебя больше, чем слова могут выразить.</p>`
+            },
+            2: {
+                title: "Записка от сердца ❤️",
+                text: `<p>Мое солнышко,</p>
+                <p>Ты держишь мое сердце в своих руках, и я доверяю тебе его полностью.</p>
+                <p>Ты делаешь меня самым счастливым человеком на свете.</p>`
+            },
+            3: {
+                title: "Записка от сердца ❤️",
+                text: `<p>Моя любовь,</p>
+                <p>Ты как облако в моем небе - легкая, прекрасная и всегда со мной, даже когда я не вижу тебя.</p>
+                <p>Каждый день я думаю о тебе и улыбаюсь.</p>`
+            }
+        };
+        
+        let currentStep = 1;
+        
+        function openNote(noteId) {
+            const modal = document.getElementById('noteModal');
+            const normalNote = document.getElementById('normalNote');
+            const specialSequence = document.getElementById('specialSequence');
+            
+            // Если это третий элемент - показываем специальную последовательность
+            if (noteId === 3) {
+                normalNote.style.display = 'none';
+                specialSequence.style.display = 'block';
+                currentStep = 1;
+                showStep(1);
+                modal.classList.add('active');
+            } else {
+                // Для остальных - обычные записки
+                normalNote.style.display = 'block';
+                specialSequence.style.display = 'none';
+                const title = document.getElementById('noteTitle');
+                const text = document.getElementById('noteText');
+                
+                if (notes[noteId]) {
+                    title.textContent = notes[noteId].title;
+                    text.innerHTML = notes[noteId].text;
+                    modal.classList.add('active');
+                }
+            }
+        }
+        
+        function showStep(step) {
+            // Скрываем все шаги
+            for (let i = 1; i <= 4; i++) {
+                const stepEl = document.getElementById('step' + i);
+                if (stepEl) {
+                    stepEl.classList.remove('active');
+                }
+            }
+            // Показываем нужный шаг
+            const currentStepEl = document.getElementById('step' + step);
+            if (currentStepEl) {
+                currentStepEl.classList.add('active');
+            }
+        }
+        
+        function nextStep(step) {
+            currentStep = step;
+            showStep(step);
+        }
+        
+        function acceptValentine() {
+            nextStep(4);
+        }
+        
+        function closeNote() {
+            const modal = document.getElementById('noteModal');
+            const normalNote = document.getElementById('normalNote');
+            const specialSequence = document.getElementById('specialSequence');
+            
+            modal.classList.remove('active');
+            // Сбрасываем состояние
+            normalNote.style.display = 'block';
+            specialSequence.style.display = 'none';
+            currentStep = 1;
+            showStep(1);
+        }
+        
+        // Закрытие по клику вне модального окна
+        document.getElementById('noteModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeNote();
+            }
+        });
+    </script>
+    <script src="../script.js"></script>
+</body>
+</html>

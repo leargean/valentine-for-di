@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сюрприз 2 - Для моей валентинки</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        .letter-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding: 40px 20px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .letter-header {
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        .letter-title {
+            color: white;
+            font-size: 20px;
+            text-shadow: 
+                3px 3px 0px var(--dark-purple),
+                6px 6px 0px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+        }
+        
+        .music-instruction {
+            color: white;
+            font-size: 10px;
+            text-shadow: 
+                2px 2px 0px var(--dark-purple),
+                4px 4px 0px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .music-player-container {
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-in 0.3s both;
+        }
+        
+        .music-player {
+            background: rgba(0, 0, 0, 0.6);
+            border: 3px solid var(--primary-pink);
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .album-art {
+            width: 100%;
+            max-width: 300px;
+            height: 300px;
+            border: 3px solid var(--secondary-pink);
+            border-radius: 5px;
+            margin: 0 auto 15px;
+            overflow: hidden;
+            background: #2c2c2c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .album-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .play-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-pink);
+            border: 3px solid var(--dark-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 24px;
+            color: white;
+            transition: all 0.2s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+        
+        .play-button.playing {
+            background: var(--orange);
+        }
+        
+        .track-info {
+            color: white;
+            font-size: 10px;
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .track-name {
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        
+        .letter-text {
+            background: rgba(255, 255, 255, 0.95);
+            border: 4px solid var(--primary-pink);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: left;
+            color: var(--dark-purple);
+            font-size: 11px;
+            line-height: 2;
+            box-shadow: 
+                0 10px 0 var(--dark-purple),
+                0 15px 40px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 1.2s ease-in 0.6s both;
+        }
+        
+        .letter-text p {
+            margin-bottom: 15px;
+        }
+        
+        .letter-greeting {
+            font-size: 12px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .back-button {
+            background: var(--primary-pink);
+            border: 3px solid var(--dark-purple);
+            border-radius: 5px;
+            padding: 12px 25px;
+            cursor: pointer;
+            font-family: var(--pixel-font);
+            font-size: 10px;
+            color: white;
+            text-shadow: 1px 1px 0px var(--dark-purple);
+            margin-top: 30px;
+            transition: all 0.2s;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .letter-title {
+                font-size: 16px;
+            }
+            
+            .music-instruction {
+                font-size: 9px;
+            }
+            
+            .letter-text {
+                font-size: 10px;
+                padding: 20px;
+            }
+            
+            .album-art {
+                max-width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body class="desktop-page">
+    <div class="pixel-background">
+        <div class="sky">
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+        </div>
+        <div class="mountains">
+            <div class="mountain mountain1"></div>
+            <div class="mountain mountain2"></div>
+        </div>
+        <div class="forest"></div>
+        <div class="ground">
+            <div class="sparkle sparkle1"></div>
+            <div class="sparkle sparkle2"></div>
+            <div class="sparkle sparkle3"></div>
+            <div class="sparkle sparkle4"></div>
+            <div class="sparkle sparkle5"></div>
+            <div class="water"></div>
+        </div>
+    </div>
+    
+    <div class="letter-content">
+        <div class="letter-header">
+            <h1 class="letter-title">ПИСЬМО ОТ МОЕГО СЕРДЦА</h1>
+            <p class="music-instruction">Включи музыку, пока читаешь мое письмо для тебя</p>
+        </div>
+        
+        <div class="music-player-container">
+            <div class="music-player">
+                <div class="album-art">
+                    <img src="../music/Цветок.png" alt="Обложка" id="albumCover">
+                </div>
+                <div class="player-controls">
+                    <button class="play-button" id="playBtn" onclick="togglePlay()">▶</button>
+                </div>
+                <div class="track-info">
+                    <div class="track-name" id="trackName">Цветок</div>
+                </div>
+                <audio id="audioPlayer" preload="none">
+                </audio>
+            </div>
+        </div>
+        
+        <div class="letter-text">
+            <p class="letter-greeting">Моё солнышко,</p> 
+            <!-- PERSONALIZATION: Измените текст письма ниже -->
+            <p>Сегодня я хочу остановить время на мгновение и просто рассказать тебе всё, что я чувствую тебе. Твоя улыбка,твой звонок, мысли о тебе заставляют меня улыбаться, каждый день!!! </p>
+            <p>Хочу каждый день признаваться любви к тебе, говорить как ты прекрасна выглядишь каждый день и обожать тебя с каждым разом всё больше и больше.</p>
+            <p>Любить тебя стало таким же естественным, как дышать, и я не могу представить день без тепла, которое ты приносишь в мою жизнь.</p>
+        </div>
+        
+        <button class="back-button" onclick="window.location.href='../desktop.html'">← Назад</button>
+    </div>
+    
+    <script>
+        const audioPlayer = document.getElementById('audioPlayer');
+        const playBtn = document.getElementById('playBtn');
+        let isPlaying = false;
+        let audioLoaded = false;
+        
+        // Функция для правильной кодировки пути с кириллицей
+        function getAudioPath() {
+            // Используем относительный путь и кодируем кириллицу
+            const basePath = '../music/';
+            const fileName = 'Цветок.mp3';
+            // Кодируем только имя файла, путь оставляем как есть
+            return basePath + encodeURIComponent(fileName);
+        }
+        
+        function loadAudio() {
+            if (!audioLoaded) {
+                const audioPath = getAudioPath();
+                console.log('Загрузка аудио из:', audioPath);
+                
+                // Создаем source элемент динамически
+                const source = document.createElement('source');
+                source.src = audioPath;
+                source.type = 'audio/mpeg';
+                
+                // Очищаем предыдущие источники
+                audioPlayer.innerHTML = '';
+                audioPlayer.appendChild(source);
+                
+                // Загружаем аудио
+                audioPlayer.load();
+                audioLoaded = true;
+            }
+        }
+        
+        function togglePlay() {
+            if (isPlaying) {
+                audioPlayer.pause();
+                playBtn.textContent = '▶';
+                playBtn.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                // Загружаем аудио при первом нажатии
+                loadAudio();
+                
+                // Пытаемся воспроизвести
+                const playPromise = audioPlayer.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise
+                        .then(() => {
+                            console.log('Воспроизведение началось');
+                            playBtn.textContent = '⏸';
+                            playBtn.classList.add('playing');
+                            isPlaying = true;
+                        })
+                        .catch(function(error) {
+                            console.error('Ошибка воспроизведения:', error);
+                            playBtn.textContent = '▶';
+                            playBtn.classList.remove('playing');
+                            isPlaying = false;
+                            alert('Не удалось воспроизвести музыку. Проверьте путь к файлу: ' + getAudioPath());
+                        });
+                }
+            }
+        }
+        
+        // Обработка ошибок загрузки
+        audioPlayer.addEventListener('error', function(e) {
+            console.error('Ошибка загрузки аудио:', e);
+            console.error('Код ошибки:', audioPlayer.error ? audioPlayer.error.code : 'неизвестно');
+            playBtn.textContent = '▶';
+            playBtn.classList.remove('playing');
+            isPlaying = false;
+            audioLoaded = false;
+            
+            const errorMsg = audioPlayer.error ? 
+                'Код ошибки: ' + audioPlayer.error.code + '. ' : '';
+            alert('Не удалось загрузить музыку. ' + errorMsg + 'Проверьте, что файл Цветок.mp3 существует в папке music. Путь: ' + getAudioPath());
+        });
+        
+        audioPlayer.addEventListener('ended', function() {
+            playBtn.textContent = '▶';
+            playBtn.classList.remove('playing');
+            isPlaying = false;
+        });
+        
+        // Обработчики для отладки
+        audioPlayer.addEventListener('loadstart', function() {
+            console.log('Начало загрузки аудио');
+        });
+        
+        audioPlayer.addEventListener('canplay', function() {
+            console.log('Аудио может начать воспроизведение');
+        });
+        
+        audioPlayer.addEventListener('canplaythrough', function() {
+            console.log('Аудио полностью загружено и готово к воспроизведению');
+            // Автоматически начинаем воспроизведение при загрузке страницы
+            if (!isPlaying) {
+                const playPromise = audioPlayer.play();
+                if (playPromise !== undefined) {
+                    playPromise
+                        .then(() => {
+                            console.log('Автовоспроизведение началось');
+                            playBtn.textContent = '⏸';
+                            playBtn.classList.add('playing');
+                            isPlaying = true;
+                        })
+                        .catch(function(error) {
+                            console.log('Автовоспроизведение заблокировано браузером:', error);
+                            // Браузер заблокировал автовоспроизведение - это нормально
+                            // Пользователь сможет нажать кнопку вручную
+                        });
+                }
+            }
+        });
+        
+        // Загружаем аудио при загрузке страницы
+        window.addEventListener('DOMContentLoaded', function() {
+            loadAudio();
+        });
+    </script>
+    <script src="../script.js"></script>
+</body>
+</html>
